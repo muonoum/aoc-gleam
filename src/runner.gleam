@@ -38,7 +38,13 @@ fn get_path(year: Int, day: String, mode: Mode) -> String {
     Example(path) -> path
 
     _else ->
-      "inputs" <> "/" <> int.to_string(year) <> "/" <> "day" <> day <> ".txt"
+      "data/inputs"
+      <> "/"
+      <> int.to_string(year)
+      <> "/"
+      <> "day"
+      <> day
+      <> ".txt"
   }
 }
 

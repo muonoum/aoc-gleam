@@ -12,7 +12,7 @@ pub fn lines(input: String) -> List(String) {
   line
 }
 
-pub fn fields(string: String, separator: String) {
+pub fn fields(string: String, separator: String) -> List(String) {
   string.split(string, separator)
   |> list.map(string.trim)
   |> list.filter(lib.non_empty_string)
@@ -23,12 +23,12 @@ pub fn integer(string: String) -> Int {
   integer
 }
 
-pub fn integers(string: String, separator: String) {
+pub fn integers(string: String, separator: String) -> List(Int) {
   fields(string, separator)
   |> list.filter_map(int.parse)
 }
 
-pub fn hex(string: String) {
+pub fn hex(string: String) -> List(Int) {
   use grapheme <- list.filter_map(string.to_graphemes(string))
   int.base_parse(grapheme, 16)
 }

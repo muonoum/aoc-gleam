@@ -60,7 +60,7 @@ fn trace(wires: List(List(#(V2, Int)))) -> List(List(#(V2, Int))) {
   use moves <- list.map(wires)
   use <- lib.return(list.reverse)
   use path, #(move, count) <- list.fold(moves, [])
-  use path, _ <- list.fold(list.range(1, count), path)
+  use path, _ <- int.range(1, count + 1, path)
 
   case path {
     [] -> [#(move, 1)]

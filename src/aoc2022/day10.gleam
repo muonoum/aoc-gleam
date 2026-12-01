@@ -38,17 +38,19 @@ pub fn part1(input: String) -> Int {
 }
 
 pub fn part2(input: String) -> Int {
-  render({
-    let machine = load(input)
-    use display, machine <- yielder.fold_until(start(machine), set.new())
-    use <- bool.guard(done(machine), list.Stop(display))
-    use <- lib.return(list.Continue)
-    let assert Ok(sprite) = dict.get(machine.registers, X)
-    let pixel = V2(machine.cycle % 40 - 1, { machine.cycle - 1 } / 40)
-    use <- bool.guard(pixel.x < sprite - 1 || pixel.x > sprite + 1, display)
-    set.insert(display, pixel)
-  })
+  let result =
+    render({
+      let machine = load(input)
+      use display, machine <- yielder.fold_until(start(machine), set.new())
+      use <- bool.guard(done(machine), list.Stop(display))
+      use <- lib.return(list.Continue)
+      let assert Ok(sprite) = dict.get(machine.registers, X)
+      let pixel = V2(machine.cycle % 40 - 1, { machine.cycle - 1 } / 40)
+      use <- bool.guard(pixel.x < sprite - 1 || pixel.x > sprite + 1, display)
+      set.insert(display, pixel)
+    })
 
+  io.println(result)
   -1
 }
 
@@ -95,18 +97,17 @@ fn update(
   }
 }
 
-fn render(display: Set(V2)) {
-  use y <- list.map(list.range(0, 5))
-  render_row(y, display)
-  io.println("")
+fn render(display: Set(V2)) -> String {
+  use buffer, y <- int.range(0, 6, "")
+  buffer <> render_row(y, display) <> "\n"
 }
 
-fn render_row(y: Int, display: Set(V2)) {
-  use x <- list.map(list.range(0, 39))
+fn render_row(y: Int, display: Set(V2)) -> String {
+  use buffer, x <- int.range(from: 0, to: 40, with: "")
 
   case set.contains(display, V2(x, y)) {
-    True -> io.print("\u{2593}")
-    False -> io.print(" ")
+    True -> buffer <> "\u{2593}"
+    False -> buffer <> " "
   }
 }
 

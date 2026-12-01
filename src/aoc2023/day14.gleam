@@ -60,7 +60,7 @@ pub fn part2(input: String) -> Int {
 
   int.sum(
     load({
-      use dish, _ <- list.fold(list.range(next, cycles), dish)
+      use dish, _ <- int.range(next, cycles + 1, dish)
       cycle(dish)
     }),
   )

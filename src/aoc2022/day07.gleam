@@ -65,7 +65,7 @@ fn scan(input: String) -> Dict(List(String), Int) {
 
     File(size, _) -> {
       let sizes = {
-        use sizes, n <- list.fold(list.range(0, list.length(dirs) - 1), sizes)
+        use sizes, n <- int.range(0, list.length(dirs), sizes)
         let key =
           list.drop(dirs, n)
           |> list.reverse
