@@ -23,11 +23,11 @@ pub fn run(
   |> list.fold(1, fn(r, v) { r * v.0 })
 }
 
-fn group(ids: List(#(Int, Int)), a: Int) -> List(#(Int, Int)) {
+fn group(ids: List(#(Int, Int)), id1: Int) -> List(#(Int, Int)) {
   case ids {
-    [] -> [#(a, 1)]
-    [#(b, n), ..rs] if a != b -> [#(a, 1), #(b, n), ..rs]
-    [#(b, n), ..rs] -> [#(b, n + 1), ..rs]
+    [] -> [#(id1, 1)]
+    [#(id2, count), ..rest] if id1 != id2 -> [#(id1, 1), #(id2, count), ..rest]
+    [#(id2, count), ..rest] -> [#(id2, count + 1), ..rest]
   }
 }
 
@@ -37,17 +37,17 @@ pub fn parse(input: String) -> List(Int) {
 
 fn parse_loop(input: String, id: Int, ids: List(Int)) -> List(Int) {
   case input {
-    "0" <> rs -> parse_loop(rs, id * 10 + 0, ids)
-    "1" <> rs -> parse_loop(rs, id * 10 + 1, ids)
-    "2" <> rs -> parse_loop(rs, id * 10 + 2, ids)
-    "3" <> rs -> parse_loop(rs, id * 10 + 3, ids)
-    "4" <> rs -> parse_loop(rs, id * 10 + 4, ids)
-    "5" <> rs -> parse_loop(rs, id * 10 + 5, ids)
-    "6" <> rs -> parse_loop(rs, id * 10 + 6, ids)
-    "7" <> rs -> parse_loop(rs, id * 10 + 7, ids)
-    "8" <> rs -> parse_loop(rs, id * 10 + 8, ids)
-    "9" <> rs -> parse_loop(rs, id * 10 + 9, ids)
-    "\n" <> rs -> parse_loop(rs, 0, [id, ..ids])
+    "0" <> rest -> parse_loop(rest, id * 10 + 0, ids)
+    "1" <> rest -> parse_loop(rest, id * 10 + 1, ids)
+    "2" <> rest -> parse_loop(rest, id * 10 + 2, ids)
+    "3" <> rest -> parse_loop(rest, id * 10 + 3, ids)
+    "4" <> rest -> parse_loop(rest, id * 10 + 4, ids)
+    "5" <> rest -> parse_loop(rest, id * 10 + 5, ids)
+    "6" <> rest -> parse_loop(rest, id * 10 + 6, ids)
+    "7" <> rest -> parse_loop(rest, id * 10 + 7, ids)
+    "8" <> rest -> parse_loop(rest, id * 10 + 8, ids)
+    "9" <> rest -> parse_loop(rest, id * 10 + 9, ids)
+    "\n" <> rest -> parse_loop(rest, 0, [id, ..ids])
     _ -> ids
   }
 }
