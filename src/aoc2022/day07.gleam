@@ -29,6 +29,7 @@ pub fn part2(input: String) -> Int {
 
   let assert Ok(root) = dict.get(sizes, ["/"])
   let wanted = 30_000_000 - { 70_000_000 - root }
+
   let candidates =
     dict.to_list({
       use _, size <- dict.filter(sizes)
@@ -66,10 +67,8 @@ fn scan(input: String) -> Dict(List(String), Int) {
     File(size, _) -> {
       let sizes = {
         use sizes, n <- int.range(0, list.length(dirs), sizes)
-        let key =
-          list.drop(dirs, n)
-          |> list.reverse
-        use existing <- dict.upsert(sizes, key)
+        use existing <- dict.upsert(sizes, list.reverse(list.drop(dirs, n)))
+
         option.map(existing, int.add(_, size))
         |> option.unwrap(size)
       }
@@ -91,10 +90,12 @@ pub fn parse(input: String) {
     entry ->
       case read.fields(entry, " ") {
         ["dir", dir] -> Directory(dir)
+
         [size, name] -> {
           let assert Ok(size) = int.parse(size)
           File(size, name)
         }
+
         _else -> panic
       }
   }
