@@ -59,11 +59,10 @@ fn run_day(
 ) -> Nil {
   let day = string.pad_start(day, 2, "0")
   let timestamp = int.to_string(runner.year) <> "-" <> day
-
   let assert Ok(day) = int.parse(day)
   let assert Ok(run) = dict.get(runner.days, day)
-  let assert Ok(data) = simplifile.read(path) as "read data"
-  let Run(parse_time:, result1:, time1:, result2:, time2:) = run(data)
+  let assert Ok(input) = simplifile.read(path) as "read input"
+  let Run(parse_time:, result1:, time1:, result2:, time2:) = run(input)
 
   case checked {
     False -> Nil
