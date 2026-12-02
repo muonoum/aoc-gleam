@@ -25,8 +25,8 @@ pub fn day(
   part1: fn(input) -> Int,
   part2: fn(input) -> Int,
 ) -> Runner {
-  let run = fn(data: String) -> Run {
-    let #(parse_time, input) = measure(fn() { parse(data) })
+  let run = fn(input: String) -> Run {
+    let #(parse_time, input) = measure(fn() { parse(input) })
     let #(time1, result1) = measure(fn() { part1(input) })
     let #(time2, result2) = measure(fn() { part2(input) })
     Run(parse_time:, result1:, time1:, result2:, time2:)
@@ -59,8 +59,8 @@ fn run_day(
 ) -> Nil {
   let day = string.pad_start(day, 2, "0")
   let timestamp = int.to_string(runner.year) <> "-" <> day
-  let assert Ok(day) = int.parse(day)
-  let assert Ok(run) = dict.get(runner.days, day)
+  let assert Ok(day) = int.parse(day) as "parse day"
+  let assert Ok(run) = dict.get(runner.days, day) as "get day"
   let assert Ok(input) = simplifile.read(path) as "read input"
   let Run(parse_time:, result1:, time1:, result2:, time2:) = run(input)
 
