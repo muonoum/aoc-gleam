@@ -12,11 +12,11 @@ pub fn part2(program: List(Int)) -> Int {
 }
 
 fn run(program: List(Int)) -> #(Int, Int) {
-  use #(waypoint, steps), instruction <- list.fold(program, #(0, 0))
+  use #(waypoint, distance), instruction <- list.fold(program, #(0, 0))
 
   case result.unwrap(int.modulo(waypoint - instruction, 6), 0) {
-    0 -> #(instruction, steps + 6)
-    v -> #(instruction, steps + v)
+    0 -> #(instruction, distance + 6)
+    v -> #(instruction, distance + v)
   }
 }
 
@@ -24,15 +24,15 @@ pub fn parse(input: String) -> List(Int) {
   parse_loop(input, [])
 }
 
-fn parse_loop(input: String, steps: List(Int)) -> List(Int) {
+fn parse_loop(input: String, vs: List(Int)) -> List(Int) {
   case input {
-    "r" <> rest -> parse_loop(rest, [0, ..steps])
-    "o" <> rest -> parse_loop(rest, [5, ..steps])
-    "y" <> rest -> parse_loop(rest, [4, ..steps])
-    "g" <> rest -> parse_loop(rest, [3, ..steps])
-    "b" <> rest -> parse_loop(rest, [2, ..steps])
-    "v" <> rest -> parse_loop(rest, [1, ..steps])
-    "\n" -> list.reverse(steps)
+    "r" <> rest -> parse_loop(rest, [0, ..vs])
+    "o" <> rest -> parse_loop(rest, [5, ..vs])
+    "y" <> rest -> parse_loop(rest, [4, ..vs])
+    "g" <> rest -> parse_loop(rest, [3, ..vs])
+    "b" <> rest -> parse_loop(rest, [2, ..vs])
+    "v" <> rest -> parse_loop(rest, [1, ..vs])
+    "\n" -> list.reverse(vs)
     _else -> panic
   }
 }
