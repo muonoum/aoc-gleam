@@ -12,10 +12,7 @@ pub fn part2(input: List(Int)) -> Int {
   int.compare(a, b)
 }
 
-pub fn run(
-  ids: List(Int),
-  sorter: fn(#(Int, Int), #(Int, Int)) -> Order,
-) -> Int {
+fn run(ids: List(Int), sorter: fn(#(Int, Int), #(Int, Int)) -> Order) -> Int {
   list.sort(ids, int.compare)
   |> list.fold([], group)
   |> list.sort(sorter)
