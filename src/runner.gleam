@@ -80,6 +80,11 @@ fn do(
 
 fn run_part(part: Part, input: String) -> #(String, String) {
   let #(time, result) = time(fn() { part(input) })
-  let time = int.to_string(time / 1000) <> "ms"
+
+  let time = case time {
+    n if n >= 10_000 -> int.to_string(time / 1000) <> "ms"
+    _else -> int.to_string(time) <> "µs"
+  }
+
   #(int.to_string(result), time)
 }

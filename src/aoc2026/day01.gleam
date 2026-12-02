@@ -2,13 +2,13 @@ import gleam/int
 import gleam/list
 import gleam/order.{type Order}
 
-pub fn part1(input: String) -> Int {
-  use #(_, a), #(_, b) <- run(parse(input))
+pub fn part1(input: List(Int)) -> Int {
+  use #(_, a), #(_, b) <- run(input)
   int.compare(b, a)
 }
 
-pub fn part2(input: String) -> Int {
-  use #(_, a), #(_, b) <- run(parse(input))
+pub fn part2(input: List(Int)) -> Int {
+  use #(_, a), #(_, b) <- run(input)
   int.compare(a, b)
 }
 
