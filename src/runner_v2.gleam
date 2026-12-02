@@ -1,98 +1,92 @@
 import argv
 import birdie
-import gleam/bool
 import gleam/dict.{type Dict}
 import gleam/int
 import gleam/io
 import gleam/string
 import simplifile
 
-pub type Parser(v) =
-  fn(String) -> v
-
-pub type Part(v) =
-  fn(v) -> Int
-
-pub type Day(v) =
-  #(Parser(v), Part(v), Part(v))
-
-pub type Mode {
-  Checked
-  Unchecked
-  Example(String)
+pub opaque type Runner {
+  Runner(year: Int, days: Dict(Int, fn(String) -> Run))
 }
 
-@external(erlang, "timer", "tc")
-fn time(fun: fn() -> a) -> #(Int, a)
+type Run {
+  Run(parse_time: Int, result1: Int, time1: Int, result2: Int, time2: Int)
+}
 
-pub fn run(year: Int, days: List(#(Int, Day(v)))) -> Nil {
-  let days = dict.from_list(days)
+pub fn year(year) -> Runner {
+  Runner(year:, days: dict.new())
+}
 
+pub fn day(
+  runner: Runner,
+  day: Int,
+  parse: fn(String) -> input,
+  part1: fn(input) -> Int,
+  part2: fn(input) -> Int,
+) -> Runner {
+  let run = fn(data: String) -> Run {
+    let #(parse_time, input) = measure(fn() { parse(data) })
+    let #(time1, result1) = measure(fn() { part1(input) })
+    let #(time2, result2) = measure(fn() { part2(input) })
+    Run(parse_time:, result1:, time1:, result2:, time2:)
+  }
+
+  Runner(..runner, days: dict.insert(runner.days, day, run))
+}
+
+pub fn run(runner: Runner) {
   case argv.load().arguments {
-    [day] -> run_day(days, year, day, Unchecked)
-    [day, "--example", path] -> run_day(days, year, day, Example(path))
-    [day, "--check"] -> run_day(days, year, day, Checked)
+    [day] -> run_day(runner, day, get_path(runner.year, day), checked: False)
+    [day, "--example", path] -> run_day(runner, day, path, checked: False)
+
+    [day, "--check"] ->
+      run_day(runner, day, get_path(runner.year, day), checked: True)
+
     _else -> panic as "arguments"
   }
 }
 
-fn get_path(year: Int, day: String, mode: Mode) -> String {
-  case mode {
-    Example(path) -> path
-
-    _else ->
-      "data/inputs"
-      <> { "/" <> int.to_string(year) }
-      <> { "/" <> "day" }
-      <> { day <> ".txt" }
-  }
+fn get_path(year: Int, day: String) -> String {
+  "data/inputs" <> "/" <> int.to_string(year) <> "/" <> "day" <> day <> ".txt"
 }
 
-fn run_day(days: Dict(Int, Day(v)), year: Int, day: String, mode: Mode) -> Nil {
-  let day = string.pad_start(day, 2, "0")
-  let path = get_path(year, day, mode)
-  use timestamp, part1, part2 <- do(days, year, day, path)
-  use <- bool.guard(mode != Checked, Nil)
-  birdie.snap(part1 <> ", " <> part2, timestamp)
-}
-
-fn do(
-  days: Dict(Int, Day(v)),
-  year: Int,
+fn run_day(
+  runner: Runner,
   day: String,
   path: String,
-  handler: fn(String, String, String) -> a,
+  checked checked: Bool,
 ) -> Nil {
-  let timestamp = int.to_string(year) <> "-" <> day
-  let assert Ok(day) = int.parse(day) as "parse day"
-  let assert Ok(#(parser, part1, part2)) = dict.get(days, day) as "get day"
+  let day = string.pad_start(day, 2, "0")
+  let timestamp = int.to_string(runner.year) <> "-" <> day
 
-  let assert Ok(input) = simplifile.read(path) as "read input"
-  let #(value, parser_time) = run_parser(parser, input)
-  let #(result1, time1) = run_part(part1, value)
-  let #(result2, time2) = run_part(part2, value)
+  let assert Ok(day) = int.parse(day)
+  let assert Ok(run) = dict.get(runner.days, day)
+  let assert Ok(data) = simplifile.read(path) as "read data"
+  let Run(parse_time:, result1:, time1:, result2:, time2:) = run(data)
 
-  handler(timestamp, result1, result2)
+  case checked {
+    False -> Nil
+
+    True ->
+      birdie.snap(
+        int.to_string(result1) <> ", " <> int.to_string(result2),
+        timestamp,
+      )
+  }
 
   io.println({
-    let parse = format_time(parser_time)
-    let time1 = format_time(time1) <> "/" <> format_time(parser_time + time1)
-    let time2 = format_time(time2) <> "/" <> format_time(parser_time + time2)
-    let part1 = result1 <> " " <> time1
-    let part2 = result2 <> " " <> time2
+    let parse = format_time(parse_time)
+    let time1 = format_time(time1) <> "/" <> format_time(parse_time + time1)
+    let time2 = format_time(time2) <> "/" <> format_time(parse_time + time2)
+    let part1 = int.to_string(result1) <> " " <> time1
+    let part2 = int.to_string(result2) <> " " <> time2
     string.join([timestamp, parse, part1, part2], " ")
   })
 }
 
-fn run_parser(parser: Parser(v), input: String) -> #(v, Int) {
-  let #(time, result) = time(fn() { parser(input) })
-  #(result, time)
-}
-
-fn run_part(part: Part(v), input: v) -> #(String, Int) {
-  let #(time, result) = time(fn() { part(input) })
-  #(int.to_string(result), time)
-}
+@external(erlang, "timer", "tc")
+fn measure(fun: fn() -> a) -> #(Int, a)
 
 fn format_time(time: Int) -> String {
   case time {

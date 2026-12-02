@@ -1,8 +1,10 @@
 import aoc2026/day01
-import runner_v2
+import aoc2026/day02
+import runner_v2.{day, run, year}
 
 pub fn main() {
-  runner_v2.run(2026, [
-    #(01, #(day01.parse, day01.part1, day01.part2)),
-  ])
+  year(2026)
+  |> day(01, day01.parse, day01.part1, day01.part2)
+  |> day(02, day02.parse, day02.part1, day02.part2)
+  |> run
 }
