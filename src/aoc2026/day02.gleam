@@ -1,7 +1,6 @@
 import gleam/int
 import gleam/list
 import gleam/pair
-import gleam/result
 
 pub fn part1(program: List(Int)) -> Int {
   pair.second(run(program))
@@ -14,8 +13,8 @@ pub fn part2(program: List(Int)) -> Int {
 fn run(program: List(Int)) -> #(Int, Int) {
   use #(waypoint, distance), instruction <- list.fold(program, #(0, 0))
 
-  case result.unwrap(int.modulo(waypoint - instruction, 6), 0) {
-    0 -> #(instruction, distance + 6)
+  case waypoint - instruction {
+    v if v <= 0 -> #(instruction, distance + v + 6)
     v -> #(instruction, distance + v)
   }
 }
