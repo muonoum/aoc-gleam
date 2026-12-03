@@ -24,5 +24,5 @@ fn solve(input: String, pattern: String) -> Int {
 fn parse(input: String) -> List(List(Int)) {
   use range <- list.map(read.fields(input, ","))
   let assert [first, last] = list.map(string.split(range, "-"), read.integer)
-  list.range(first, last)
+  int.range(first, last + 1, [], list.prepend)
 }

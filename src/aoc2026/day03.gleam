@@ -1,4 +1,3 @@
-import gleam/bool
 import gleam/list
 import gleam/set
 import lib.{deconstruct}
@@ -10,10 +9,12 @@ pub fn part1(trees: List(V2)) -> Int {
     let check = set.from_list(trees)
     use set, v1, v2 <- fold_rest(trees, set.new())
     let #(dx, dy) = #(v2.x - v1.x, v2.y - v1.y)
-    use <- bool.guard(dy != 0 || dx == 0, set)
     let #(v3, v4) = #(V2(v1.x, v1.y + dx), V2(v2.x, v2.y + dx))
-    use <- bool.guard(!set.contains(check, v3) || !set.contains(check, v4), set)
-    set.insert(set, set.from_list([v1, v2, v3, v4]))
+
+    case dy == 0 && set.contains(check, v3) && set.contains(check, v4) {
+      True -> set.insert(set, set.from_list([v1, v2, v3, v4]))
+      False -> set
+    }
   })
 }
 
@@ -21,11 +22,13 @@ pub fn part2(trees: List(V2)) -> Int {
   set.size({
     let check = set.from_list(trees)
     use set, v1, v2 <- fold_rest(trees, set.new())
-    use <- bool.guard(v1 == v2, set)
     let #(dx, dy) = #(v2.x - v1.x, v2.y - v1.y)
     let #(v3, v4) = #(V2(v1.x + dy, v1.y - dx), V2(v2.x + dy, v2.y - dx))
-    use <- bool.guard(!set.contains(check, v3) || !set.contains(check, v4), set)
-    set.insert(set, set.from_list([v1, v2, v3, v4]))
+
+    case dx >= 0 && set.contains(check, v3) && set.contains(check, v4) {
+      True -> set.insert(set, set.from_list([v1, v2, v3, v4]))
+      False -> set
+    }
   })
 }
 

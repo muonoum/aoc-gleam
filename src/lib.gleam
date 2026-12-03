@@ -1,6 +1,5 @@
 import gleam/bool
 import gleam/dict
-import gleam/function
 import gleam/int
 import gleam/list
 import gleam/string
@@ -50,7 +49,7 @@ fn undigits_loop(numbers: List(Int), base: Int, acc: Int) -> Result(Int, Nil) {
 }
 
 pub fn clusters(v: List(v)) -> List(Int) {
-  list.group(v, function.identity)
+  list.group(v, identity)
   |> dict.values()
   |> list.map(list.length)
 }
@@ -65,10 +64,6 @@ pub fn non_zero_integer(integer: Int) -> Bool {
 
 pub fn non_empty_string(string: String) -> Bool {
   string != ""
-}
-
-pub fn return(wrap: fn(a) -> b, body: fn() -> a) -> b {
-  wrap(body())
 }
 
 pub fn remove(string: String, remove: String) -> String {

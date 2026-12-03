@@ -17,8 +17,7 @@ pub fn part1(input: String) -> Int {
 
 fn run(robots: List(Robot), seconds seconds: Int, space space: V2) -> Int {
   let robots = {
-    let seconds = list.range(1, seconds)
-    use robots, _second <- list.fold(seconds, robots)
+    use robots, _second <- int.range(1, seconds + 1, robots)
     move(robots, space)
   }
 
