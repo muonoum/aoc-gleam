@@ -6,9 +6,9 @@ import gleam/result
 import gleam/string
 import lib/read
 
-pub fn part1(input: String) -> Int {
+pub fn part1(program: Dict(Int, Int)) -> Int {
   let program =
-    parse(input)
+    program
     |> dict.insert(1, 12)
     |> dict.insert(2, 2)
 
@@ -19,9 +19,7 @@ pub fn part1(input: String) -> Int {
   result
 }
 
-pub fn part2(input: String) -> Int {
-  let program = parse(input)
-
+pub fn part2(program: Dict(Int, Int)) -> Int {
   let range =
     list.reverse(int.range(from: 0, to: 100, with: [], run: list.prepend))
 
@@ -71,12 +69,13 @@ fn map(program, pointer, fun) {
   |> run(pointer + 4)
 }
 
-pub fn parse(input: String) {
+pub fn parse(input: String) -> Dict(Int, Int) {
   dict.from_list({
     use grapheme, index <- list.index_map(
       read.fields(input, ",")
       |> list.filter_map(int.parse),
     )
+
     #(index, grapheme)
   })
 }

@@ -7,8 +7,7 @@ import lib/function.{return}
 import lib/int/v2.{type V2, V2}
 import lib/read
 
-pub fn part1(input: String) -> Int {
-  let wires = parse(input)
+pub fn part1(wires: List(List(#(V2, Int)))) -> Int {
   let assert [set1, set2] =
     list.map(wires, list.map(_, pair.first))
     |> list.map(set.from_list)
@@ -29,8 +28,8 @@ pub fn part1(input: String) -> Int {
   distance
 }
 
-pub fn part2(input: String) -> Int {
-  let assert [wire1, wire2] as wires = parse(input)
+pub fn part2(input: List(List(#(V2, Int)))) -> Int {
+  let assert [wire1, wire2] as wires = input
   let locations1 = dict.from_list(wire1)
   let locations2 = dict.from_list(wire2)
 

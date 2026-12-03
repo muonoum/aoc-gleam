@@ -2,14 +2,12 @@ import gleam/int
 import gleam/list
 import lib/read
 
-pub fn part1(input: String) -> Int {
-  list.map(parse(input), fuel1)
-  |> int.sum
+pub fn part1(input: List(Int)) -> Int {
+  int.sum(list.map(input, fuel1))
 }
 
-pub fn part2(input: String) -> Int {
-  list.map(parse(input), fuel2(_, 0))
-  |> int.sum
+pub fn part2(input: List(Int)) -> Int {
+  int.sum(list.map(input, fuel2(_, 0)))
 }
 
 fn fuel1(mass) {
@@ -23,7 +21,6 @@ fn fuel2(mass, total) {
   }
 }
 
-fn parse(input: String) {
-  read.lines(input)
-  |> list.filter_map(int.parse)
+pub fn parse(input: String) -> List(Int) {
+  list.filter_map(read.lines(input), int.parse)
 }
