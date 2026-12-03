@@ -6,14 +6,13 @@ import gleam/set
 import gleam/yielder
 import lib/read
 
-pub fn part1(input: String) -> Int {
-  list.fold(parse(input), 0, int.add)
+pub fn part1(input: List(Int)) -> Int {
+  list.fold(input, 0, int.add)
 }
 
-pub fn part2(input: String) -> Int {
+pub fn part2(input: List(Int)) -> Int {
   let changes =
-    parse(input)
-    |> yielder.from_list
+    yielder.from_list(input)
     |> yielder.cycle
 
   pair.first({
@@ -24,6 +23,6 @@ pub fn part2(input: String) -> Int {
   })
 }
 
-pub fn parse(input: String) {
+pub fn parse(input: String) -> List(Int) {
   list.filter_map(read.lines(input), int.parse)
 }

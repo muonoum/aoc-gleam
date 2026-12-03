@@ -4,9 +4,9 @@ import gleam/string
 import lib/function.{identity}
 import lib/read
 
-pub fn part1(input: String) -> Int {
+pub fn part1(input: List(List(String))) -> Int {
   let boxes = {
-    use letters <- list.map(parse(input))
+    use letters <- list.map(input)
     list.group(letters, identity)
     |> dict.values()
     |> list.map(list.length)
@@ -26,7 +26,7 @@ pub fn part1(input: String) -> Int {
   twos * threes
 }
 
-pub fn part2(_input: String) -> Int {
+pub fn part2(_input: List(List(String))) -> Int {
   -1
 }
 
