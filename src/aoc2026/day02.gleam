@@ -1,12 +1,13 @@
 import gleam/int
 import gleam/list
+import gleam/pair
 
 pub fn part1(program: List(Int)) -> Int {
-  run(program).1
+  pair.second(run(program))
 }
 
 pub fn part2(program: List(Int)) -> Int {
-  run(list.sort(program, int.compare)).1
+  pair.second(run(list.sort(program, int.compare)))
 }
 
 fn run(program: List(Int)) -> #(Int, Int) {
