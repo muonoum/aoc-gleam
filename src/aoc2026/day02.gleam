@@ -31,7 +31,6 @@ fn parse_loop(input: String, vs: List(Int)) -> List(Int) {
     "g" <> rest -> parse_loop(rest, [3, ..vs])
     "b" <> rest -> parse_loop(rest, [2, ..vs])
     "v" <> rest -> parse_loop(rest, [1, ..vs])
-    "\n" -> list.reverse(vs)
-    _else -> panic
+    _else -> list.reverse(vs)
   }
 }
