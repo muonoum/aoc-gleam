@@ -1,8 +1,8 @@
 import gleam/list
 import gleam/string
 
-pub fn part1(input: String) -> Int {
-  use floor, grapheme <- list.fold(string.to_graphemes(input), 0)
+pub fn part1(input: List(String)) -> Int {
+  use floor, grapheme <- list.fold(input, 0)
 
   case grapheme {
     "(" -> floor + 1
@@ -11,9 +11,9 @@ pub fn part1(input: String) -> Int {
   }
 }
 
-pub fn part2(input: String) -> Int {
+pub fn part2(input: List(String)) -> Int {
   let instructions = {
-    use grapheme, index <- list.index_map(string.to_graphemes(input))
+    use grapheme, index <- list.index_map(input)
     #(index + 1, grapheme)
   }
 
@@ -29,4 +29,8 @@ pub fn part2(input: String) -> Int {
     -1 -> list.Stop(position)
     _ -> list.Continue(next)
   }
+}
+
+pub fn parse(input: String) -> List(String) {
+  string.to_graphemes(input)
 }
