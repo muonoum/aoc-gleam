@@ -4,7 +4,7 @@ import gleam/list
 import gleam/pair
 import gleam/set
 import gleam/string
-import lib
+import lib/function.{return}
 import lib/int/v2.{V2}
 import lib/read
 
@@ -56,7 +56,7 @@ pub fn part2(input: String) -> Int {
 
 fn from_outside(slice) {
   use trees <- list.map(slice)
-  use <- lib.return(pair.second)
+  use <- return(pair.second)
   use #(max, seen), #(position, height) <- list.fold(trees, #(-1, set.new()))
   use <- bool.guard(height <= max, #(max, seen))
   #(height, set.insert(seen, position))

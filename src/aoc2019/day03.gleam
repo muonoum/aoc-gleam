@@ -3,7 +3,7 @@ import gleam/int
 import gleam/list
 import gleam/pair
 import gleam/set
-import lib
+import lib/function.{return}
 import lib/int/v2.{type V2, V2}
 import lib/read
 
@@ -58,7 +58,7 @@ pub fn part2(input: String) -> Int {
 
 fn trace(wires: List(List(#(V2, Int)))) -> List(List(#(V2, Int))) {
   use moves <- list.map(wires)
-  use <- lib.return(list.reverse)
+  use <- return(list.reverse)
   use path, #(move, count) <- list.fold(moves, [])
   use path, _ <- int.range(1, count + 1, path)
 
@@ -69,7 +69,7 @@ fn trace(wires: List(List(#(V2, Int)))) -> List(List(#(V2, Int))) {
 }
 
 pub fn parse(input: String) -> List(List(#(V2, Int))) {
-  use <- lib.return(trace)
+  use <- return(trace)
   use line <- list.map(read.lines(input))
   use move <- list.map(read.fields(line, ","))
   parse_move(move)

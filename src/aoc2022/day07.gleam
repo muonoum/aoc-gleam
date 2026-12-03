@@ -4,7 +4,7 @@ import gleam/int
 import gleam/list
 import gleam/option
 import gleam/pair
-import lib
+import lib/function.{return}
 import lib/read
 
 pub type Tokens {
@@ -46,7 +46,7 @@ pub fn part2(input: String) -> Int {
 }
 
 fn scan(input: String) -> Dict(List(String), Int) {
-  use <- lib.return(pair.first)
+  use <- return(pair.first)
   let state = #(dict.new(), ["/"])
   use #(sizes, dirs), token <- list.fold(parse(input), state)
 

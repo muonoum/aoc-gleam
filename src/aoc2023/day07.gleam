@@ -1,10 +1,10 @@
 import gleam/dict
-import gleam/function
 import gleam/int
 import gleam/list
 import gleam/result
 import gleam/string
 import lib
+import lib/function.{identity}
 import lib/read
 
 pub fn part1(input: String) -> Int {
@@ -86,7 +86,7 @@ fn card_number(card: String, jokers jokers: Bool) -> Int {
 
 fn hand_score1(hand: List(String)) -> Int {
   let groups =
-    list.group(hand, function.identity)
+    list.group(hand, identity)
     |> dict.values()
     |> list.map(list.length)
 

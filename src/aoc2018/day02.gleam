@@ -1,13 +1,13 @@
 import gleam/dict
-import gleam/function
 import gleam/list
 import gleam/string
+import lib/function.{identity}
 import lib/read
 
 pub fn part1(input: String) -> Int {
   let boxes = {
     use letters <- list.map(parse(input))
-    list.group(letters, function.identity)
+    list.group(letters, identity)
     |> dict.values()
     |> list.map(list.length)
     |> list.filter(fn(v) { v > 1 })

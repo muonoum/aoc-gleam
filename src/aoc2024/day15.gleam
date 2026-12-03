@@ -1,11 +1,11 @@
 import gleam/bool
 import gleam/dict.{type Dict}
-import gleam/function.{identity}
 import gleam/int
 import gleam/io
 import gleam/list
 import gleam/pair
 import gleam/string
+import lib/function.{identity}
 import lib/int/v2.{type V2, V2}
 import lib/read
 

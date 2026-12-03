@@ -2,7 +2,7 @@ import gleam/int
 import gleam/list
 import gleam/pair
 import gleam/result
-import lib
+import lib/function.{return}
 import lib/int/v2.{V2}
 import lib/read
 
@@ -28,7 +28,7 @@ pub fn part1(input: String) -> Int {
 
 pub fn part2(input: String) -> Int {
   let V2(x, y) = {
-    use <- lib.return(pair.first)
+    use <- return(pair.first)
     let state = #(V2(0, 0), 0)
     use #(V2(x, y), aim), #(direction, count) <- list.fold(parse(input), state)
 

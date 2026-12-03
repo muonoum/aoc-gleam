@@ -1,7 +1,8 @@
 import gleam/bool
 import gleam/list
 import gleam/set
-import lib
+import lib.{deconstruct}
+import lib/function.{return}
 import lib/int/v2.{type V2, V2}
 
 pub fn part1(trees: List(V2)) -> Int {
@@ -42,8 +43,8 @@ fn parse_loop(input: String, x: Int, y: Int, trees: List(V2)) -> List(V2) {
 }
 
 fn fold_rest(vs: List(a), r: b, f: fn(b, a, a) -> b) -> b {
-  use v, vs <- lib.deconstruct(vs, or: r)
-  use <- lib.return(fold_rest(vs, _, f))
+  use v, vs <- deconstruct(vs, or: r)
+  use <- return(fold_rest(vs, _, f))
   use r, next <- list.fold(vs, r)
   f(r, v, next)
 }

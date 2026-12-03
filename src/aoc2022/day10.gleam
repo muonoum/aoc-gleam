@@ -6,7 +6,7 @@ import gleam/list
 import gleam/option
 import gleam/set.{type Set}
 import gleam/yielder.{type Yielder}
-import lib
+import lib/function.{return}
 import lib/int/v2.{type V2, V2}
 import lib/read
 
@@ -31,7 +31,7 @@ pub fn part1(input: String) -> Int {
   let machine = load(input)
   use signal, machine <- yielder.fold_until(start(machine), 0)
   use <- bool.guard(done(machine), list.Stop(signal))
-  use <- lib.return(list.Continue)
+  use <- return(list.Continue)
   use <- bool.guard(machine.cycle % 40 != 20, signal)
   let assert Ok(x) = dict.get(machine.registers, X)
   signal + machine.cycle * x
@@ -43,7 +43,7 @@ pub fn part2(input: String) -> Int {
       let machine = load(input)
       use display, machine <- yielder.fold_until(start(machine), set.new())
       use <- bool.guard(done(machine), list.Stop(display))
-      use <- lib.return(list.Continue)
+      use <- return(list.Continue)
       let assert Ok(sprite) = dict.get(machine.registers, X)
       let pixel = V2(machine.cycle % 40 - 1, { machine.cycle - 1 } / 40)
       use <- bool.guard(pixel.x < sprite - 1 || pixel.x > sprite + 1, display)

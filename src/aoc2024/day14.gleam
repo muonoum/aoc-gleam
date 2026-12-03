@@ -1,8 +1,8 @@
 import gleam/dict
-import gleam/function
 import gleam/int
 import gleam/list
 import gleam/string
+import lib/function.{identity}
 import lib/int/v2.{type V2, V2}
 import lib/read
 
@@ -23,7 +23,7 @@ fn run(robots: List(Robot), seconds seconds: Int, space space: V2) -> Int {
   }
 
   list.filter_map(robots, quadrant(_, space))
-  |> list.group(function.identity)
+  |> list.group(identity)
   |> dict.values
   |> list.map(list.length)
   |> list.fold(1, int.multiply)

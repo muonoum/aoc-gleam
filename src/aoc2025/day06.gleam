@@ -1,7 +1,7 @@
 import gleam/int
 import gleam/list
 import gleam/string
-import lib.{return}
+import lib/function.{return}
 import lib/read
 
 type Operation =
