@@ -21,7 +21,10 @@ pub fn part1(input: String) -> Int {
 
 pub fn part2(input: String) -> Int {
   let program = parse(input)
-  let range = list.range(0, 99)
+
+  let range =
+    list.reverse(int.range(from: 0, to: 100, with: [], run: list.prepend))
+
   let target = 19_690_720
 
   let execute = fn(one, two) {

@@ -27,8 +27,8 @@ pub type Instruction {
   Add(Register, Int)
 }
 
-pub fn part1(input: String) -> Int {
-  let machine = load(input)
+pub fn part1(program: List(#(Instruction, Int))) -> Int {
+  let machine = load(program)
   use signal, machine <- yielder.fold_until(start(machine), 0)
   use <- bool.guard(done(machine), list.Stop(signal))
   use <- return(list.Continue)
@@ -37,10 +37,10 @@ pub fn part1(input: String) -> Int {
   signal + machine.cycle * x
 }
 
-pub fn part2(input: String) -> Int {
+pub fn part2(program: List(#(Instruction, Int))) -> Int {
   let result =
     render({
-      let machine = load(input)
+      let machine = load(program)
       use display, machine <- yielder.fold_until(start(machine), set.new())
       use <- bool.guard(done(machine), list.Stop(display))
       use <- return(list.Continue)
@@ -54,8 +54,7 @@ pub fn part2(input: String) -> Int {
   -1
 }
 
-fn load(source: String) -> Machine {
-  let program = parse(source)
+fn load(program: List(#(Instruction, Int))) -> Machine {
   let registers = dict.from_list([#(X, 1)])
   Machine(1, program, registers)
 }
@@ -111,7 +110,7 @@ fn render_row(y: Int, display: Set(V2)) -> String {
   }
 }
 
-pub fn parse(input: String) {
+pub fn parse(input: String) -> List(#(Instruction, Int)) {
   use line <- list.map(read.lines(input))
 
   case line {

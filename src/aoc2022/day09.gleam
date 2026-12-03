@@ -7,19 +7,19 @@ import gleam_community/maths.{int_sign as sign}
 import lib/int/v2.{type V2, V2}
 import lib/read
 
-pub fn part1(input: String) -> Int {
+pub fn part1(input: List(#(V2, List(Int)))) -> Int {
   solve(input, 2)
 }
 
-pub fn part2(input: String) -> Int {
+pub fn part2(input: List(#(V2, List(Int)))) -> Int {
   solve(input, 10)
 }
 
-fn solve(input: String, count: Int) -> Int {
+fn solve(input: List(#(V2, List(Int))), count: Int) -> Int {
   set.size(
     pair.second({
       let state = #(create(count), set.new())
-      use state, #(direction, moves) <- list.fold(parse(input), state)
+      use state, #(direction, moves) <- list.fold(input, state)
       use #(knots, visited), _ <- list.fold(moves, state)
 
       let assert [tail, ..] as knots = {
@@ -38,8 +38,8 @@ fn solve(input: String, count: Int) -> Int {
 }
 
 fn create(count: Int) -> List(V2) {
-  use _ <- list.map(list.range(1, count))
-  V2(0, 0)
+  use vs, _ <- int.range(1, count + 1, [])
+  [V2(0, 0), ..vs]
 }
 
 fn move(follower: V2, leader: V2) -> V2 {
@@ -48,11 +48,12 @@ fn move(follower: V2, leader: V2) -> V2 {
   V2(sign(dx), sign(dy))
 }
 
-pub fn parse(input: String) {
+pub fn parse(input: String) -> List(#(V2, List(Int))) {
   use line <- list.map(read.lines(input))
   let assert [direction, count] = read.fields(line, " ")
   let assert Ok(count) = int.parse(count)
-  #(parse_direction(direction), list.range(1, count))
+  // #(parse_direction(direction), list.range(1, count))
+  #(parse_direction(direction), int.range(1, count + 1, [], list.prepend))
 }
 
 fn parse_direction(string: String) -> V2 {

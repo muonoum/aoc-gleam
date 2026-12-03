@@ -9,9 +9,9 @@ import lib/read
 pub type Compartment =
   Set(#(String, Int))
 
-pub fn part1(input: String) -> Int {
+pub fn part1(input: List(#(Compartment, Compartment))) -> Int {
   int.sum({
-    use #(a, b) <- list.flat_map(parse(input))
+    use #(a, b) <- list.flat_map(input)
 
     set.intersection(a, b)
     |> set.to_list
@@ -19,9 +19,9 @@ pub fn part1(input: String) -> Int {
   })
 }
 
-pub fn part2(input: String) -> Int {
+pub fn part2(input: List(#(Compartment, Compartment))) -> Int {
   let sacks = {
-    use #(a, b) <- list.map(parse(input))
+    use #(a, b) <- list.map(input)
     set.union(a, b)
   }
 

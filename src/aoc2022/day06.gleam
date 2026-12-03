@@ -19,6 +19,6 @@ fn solve(input: String, size: Int) -> Int {
   list.Stop(count + size)
 }
 
-pub fn parse(_input: String) {
-  -1
+pub fn parse(input: String) -> String {
+  input
 }

@@ -8,8 +8,7 @@ import lib/function.{return}
 import lib/int/v2.{V2}
 import lib/read
 
-pub fn part1(input: String) -> Int {
-  let rows = parse(input)
+pub fn part1(rows: List(List(#(v2.V2, Int)))) -> Int {
   let row_left = from_outside(rows)
   let row_right = from_outside(list.map(rows, list.reverse))
 
@@ -22,8 +21,7 @@ pub fn part1(input: String) -> Int {
   |> set.size
 }
 
-pub fn part2(input: String) -> Int {
-  let rows = parse(input)
+pub fn part2(rows: List(List(#(v2.V2, Int)))) -> Int {
   let row_left = list.map(rows, from_inside)
 
   let row_right =
@@ -83,7 +81,7 @@ fn score(a, b) {
   a * b
 }
 
-pub fn parse(input: String) {
+pub fn parse(input: String) -> List(List(#(v2.V2, Int))) {
   use line, y <- list.index_map(read.lines(input))
   use height, x <- list.index_map(string.to_graphemes(line))
   let assert Ok(height) = int.parse(height)

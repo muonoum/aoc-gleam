@@ -14,16 +14,16 @@ pub type Outcome {
   Lose
 }
 
-pub fn part1(input: String) -> Int {
+pub fn part1(input: List(#(Hand, #(Hand, Outcome)))) -> Int {
   int.sum({
-    use #(opponents, #(mine, _)) <- list.map(parse(input))
+    use #(opponents, #(mine, _)) <- list.map(input)
     score_match(opponents, mine)
   })
 }
 
-pub fn part2(input: String) -> Int {
+pub fn part2(input: List(#(Hand, #(Hand, Outcome)))) -> Int {
   int.sum({
-    use #(opponents, #(_, outcome)) <- list.map(parse(input))
+    use #(opponents, #(_, outcome)) <- list.map(input)
     score_match(opponents, select_hand(opponents, outcome))
   })
 }
@@ -56,7 +56,7 @@ fn score_match(opponents: Hand, mine: Hand) -> Int {
   }
 }
 
-pub fn parse(input: String) {
+pub fn parse(input: String) -> List(#(Hand, #(Hand, Outcome))) {
   use line <- list.map(read.lines(input))
   let assert [opponents, mine] = read.fields(line, " ")
   #(parse_opponents(opponents), parse_mine(mine))

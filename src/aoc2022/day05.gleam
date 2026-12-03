@@ -1,5 +1,5 @@
 import gleam/bool
-import gleam/dict
+import gleam/dict.{type Dict}
 import gleam/int
 import gleam/list
 import gleam/string
@@ -11,9 +11,9 @@ pub type Token {
   Move(#(Int, Int, Int))
 }
 
-pub fn part1(input: String) -> Int {
+pub fn part1(input: #(Dict(Int, List(String)), List(#(Int, Int, Int)))) -> Int {
   let stacks = {
-    let #(stacks, moves) = parse(input)
+    let #(stacks, moves) = input
     use stacks, #(quantity, from, to) <- list.fold(moves, stacks)
     let assert Ok(source) = dict.get(stacks, from)
     let assert Ok(destination) = dict.get(stacks, to)
@@ -31,9 +31,9 @@ pub fn part1(input: String) -> Int {
   -1
 }
 
-pub fn part2(input: String) -> Int {
+pub fn part2(input: #(Dict(Int, List(String)), List(#(Int, Int, Int)))) -> Int {
   let stacks = {
-    let #(stacks, moves) = parse(input)
+    let #(stacks, moves) = input
     use stacks, #(quantity, from, to) <- list.fold(moves, stacks)
     let assert Ok(source) = dict.get(stacks, from)
     let assert Ok(destination) = dict.get(stacks, to)
@@ -51,7 +51,9 @@ pub fn part2(input: String) -> Int {
   -1
 }
 
-pub fn parse(input: String) {
+pub fn parse(
+  input: String,
+) -> #(Dict(Int, List(String)), List(#(Int, Int, Int))) {
   let assert #(_, [_, moves, crates]) = {
     let state = #(parse_stack, [[]])
     use #(parser, buckets), line <- list.fold(string.split(input, "\n"), state)
@@ -94,7 +96,7 @@ pub fn parse(input: String) {
   #(stacks, moves)
 }
 
-fn parse_move(line: String) {
+fn parse_move(line: String) -> Token {
   let assert [number, start, end] =
     read.fields(line, " ")
     |> list.filter_map(int.parse)
@@ -102,7 +104,7 @@ fn parse_move(line: String) {
   Move(#(number, start, end))
 }
 
-fn parse_stack(line: String) {
+fn parse_stack(line: String) -> Token {
   Stack({
     use crate <- list.filter_map(
       string.to_graphemes(line)

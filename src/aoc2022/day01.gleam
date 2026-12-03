@@ -2,12 +2,12 @@ import gleam/int
 import gleam/list
 import gleam/string
 
-pub fn part1(input: String) -> Int {
-  list.fold(parse(input), 0, int.max)
+pub fn part1(input: List(Int)) -> Int {
+  list.fold(input, 0, int.max)
 }
 
-pub fn part2(input: String) -> Int {
-  parse(input)
+pub fn part2(input: List(Int)) -> Int {
+  input
   |> list.sort(int.compare)
   |> list.reverse
   |> list.take(3)

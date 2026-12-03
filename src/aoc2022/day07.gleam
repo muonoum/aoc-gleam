@@ -16,7 +16,7 @@ pub type Tokens {
   File(Int, String)
 }
 
-pub fn part1(input: String) -> Int {
+pub fn part1(input: List(Tokens)) -> Int {
   int.sum({
     use #(_name, size) <- list.filter_map(dict.to_list(scan(input)))
     use <- bool.guard(size > 100_000, Error(Nil))
@@ -24,7 +24,7 @@ pub fn part1(input: String) -> Int {
   })
 }
 
-pub fn part2(input: String) -> Int {
+pub fn part2(input: List(Tokens)) -> Int {
   let sizes = scan(input)
 
   let assert Ok(root) = dict.get(sizes, ["/"])
@@ -45,10 +45,10 @@ pub fn part2(input: String) -> Int {
   to_delete
 }
 
-fn scan(input: String) -> Dict(List(String), Int) {
+fn scan(input: List(Tokens)) -> Dict(List(String), Int) {
   use <- return(pair.first)
   let state = #(dict.new(), ["/"])
-  use #(sizes, dirs), token <- list.fold(parse(input), state)
+  use #(sizes, dirs), token <- list.fold(input, state)
 
   case token {
     Top -> #(sizes, dirs)
@@ -78,7 +78,7 @@ fn scan(input: String) -> Dict(List(String), Int) {
   }
 }
 
-pub fn parse(input: String) {
+pub fn parse(input: String) -> List(Tokens) {
   use line <- list.map(read.lines(input))
 
   case line {
