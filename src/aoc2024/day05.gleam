@@ -1,12 +1,11 @@
 import gleam/bool
 import gleam/dict.{type Dict}
-import gleam/function.{identity}
 import gleam/int
 import gleam/list
 import gleam/pair
 import gleam/result
 import gleam/string
-import lib
+import lib/function.{identity, return}
 import lib/read
 
 pub fn part1(input: String) -> Int {
@@ -21,7 +20,7 @@ pub fn part1(input: String) -> Int {
 }
 
 fn valid(dict: Dict(Int, Int), rules: List(#(Int, Int))) -> Bool {
-  use <- lib.return(list.all(_, identity))
+  use <- return(list.all(_, identity))
   use #(before, after) <- list.filter_map(rules)
   use before <- result.try(dict.get(dict, before))
   use after <- result.try(dict.get(dict, after))
