@@ -75,3 +75,14 @@ pub fn remove(string: String, remove: String) -> String {
   use string, grapheme <- list.fold(string.to_graphemes(remove), string)
   string.replace(string, grapheme, "")
 }
+
+pub fn deconstruct(
+  list: List(a),
+  or empty: b,
+  then next: fn(a, List(a)) -> b,
+) -> b {
+  case list {
+    [] -> empty
+    [first, ..rest] -> next(first, rest)
+  }
+}
